@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Custom Keyboard</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100vh;
+            padding: 10px;
+        }
+
+        /* Top Display Box */
+        .text-box {
+            width: 100%;
+            height: 140px;
+            background: #1e1e1e;
+            border: 2px solid #00d2d3;
+            border-radius: 12px;
+            padding: 12px;
+            color: #fff;
+            font-size: 18px;
+            outline: none;
+            resize: none;
+        }
+
+        /* Keyboard Panel */
+        .keyboard {
+            background: #181818;
+            padding: 8px 4px;
+            border-radius: 12px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .row {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 6px;
+        }
+
+        /* Fast & Clean Keys (No Animation) */
+        .key {
+            background: #2f3542;
+            color: #ffffff;
+            border: none;
+            outline: none;
+            padding: 12px 0;
+            margin: 2px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            flex: 1;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .key:active {
+            background: #00d2d3;
+            color: #000;
+        }
+
+        /* Special Keys */
+        .key.number {
+            background: #1e222a;
+            color: #ffda79;
+        }
+
+        .key.action {
+            background: #57606f;
+            flex: 1.4;
+        }
+
+        .key.space {
+            flex: 4;
+            background: #00d2d3;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .key.func {
+            background: #ff4757;
+        }
+    </style>
+</head>
+<body>
+
+    <textarea id="output" class="text-box" placeholder="Yahan type karein..."></textarea>
+
+    <div class="keyboard">
+        <div class="row">
+            <button class="key number" onclick="press('1')">1</button>
+            <button class="key number" onclick="press('2')">2</button>
+            <button class="key number" onclick="press('3')">3</button>
+            <button class="key number" onclick="press('4')">4</button>
+            <button class="key number" onclick="press('5')">5</button>
+            <button class="key number" onclick="press('6')">6</button>
+            <button class="key number" onclick="press('7')">7</button>
+            <button class="key number" onclick="press('8')">8</button>
+            <button class="key number" onclick="press('9')">9</button>
+            <button class="key number" onclick="press('0')">0</button>
+        </div>
+
+        <div class="row">
+            <button class="key" onclick="press('q')">q</button>
+            <button class="key" onclick="press('w')">w</button>
+            <button class="key" onclick="press('e')">e</button>
+            <button class="key" onclick="press('r')">r</button>
+            <button class="key" onclick="press('t')">t</button>
+            <button class="key" onclick="press('y')">y</button>
+            <button class="key" onclick="press('u')">u</button>
+            <button class="key" onclick="press('i')">i</button>
+            <button class="key" onclick="press('o')">o</button>
+            <button class="key" onclick="press('p')">p</button>
+        </div>
+
+        <div class="row">
+            <button class="key" onclick="press('a')">a</button>
+            <button class="key" onclick="press('s')">s</button>
+            <button class="key" onclick="press('d')">d</button>
+            <button class="key" onclick="press('f')">f</button>
+            <button class="key" onclick="press('g')">g</button>
+            <button class="key" onclick="press('h')">h</button>
+            <button class="key" onclick="press('j')">j</button>
+            <button class="key" onclick="press('k')">k</button>
+            <button class="key" onclick="press('l')">l</button>
+        </div>
+
+        <div class="row">
+            <button class="key action" id="shiftBtn" onclick="toggleCaps()">⇧</button>
+            <button class="key" onclick="press('z')">z</button>
+            <button class="key" onclick="press('x')">x</button>
+            <button class="key" onclick="press('c')">c</button>
+            <button class="key" onclick="press('v')">v</button>
+            <button class="key" onclick="press('b')">b</button>
+            <button class="key" onclick="press('n')">n</button>
+            <button class="key" onclick="press('m')">m</button>
+            <button class="key action" onclick="backspace()">⌫</button>
+        </div>
+
+        <div class="row">
+            <button class="key action" onclick="press(',')">,</button>
+            <button class="key space" onclick="press(' ')">Space</button>
+            <button class="key action" onclick="press('.')">.</button>
+            <button class="key func" onclick="copyText()">Copy</button>
+            <button class="key func" onclick="clearText()">Clear</button>
+            <button class="key func" onclick="pasteText()">Paste</button>
+        </div>
+    </div>
+
+    <script>
+        const output = document.getElementById('output');
+        let isCaps = false;
+
+        function press(char) {
+            output.value += isCaps ? char.toUpperCase() : char;
+        }
+
+        function backspace() {
+            output.value = output.value.slice(0, -1);
+        }
+
+        function clearText() {
+            output.value = '';
+        }
+
+        function toggleCaps() {
+            isCaps = !isCaps;
+            document.getElementById('shiftBtn').style.background = isCaps ? '#00d2d3' : '#57606f';
+        }
+
+        function copyText() {
+            output.select();
+            document.execCommand('copy');
+            alert('Text Copied!');
+        }
+      function pasteText() {
+    output.focus();
+    document.execCommand('insertText', false, prompt("Yahan copied text paste karein:"));
+}
+
+    </script>
+</body>
+</html>
